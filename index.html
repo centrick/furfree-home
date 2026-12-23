@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furfree Home – Reusable Pet Hair Remover Brush</title>
+<meta name="description" content="A reusable 2-in-1 brush that lifts cat and dog hair off sofas, beds and car seats. Ships to the US and UK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Rethink+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="./">Furfree Home</a>
+  <nav><a href="#shop">Shop</a><a class="hide-sm" href="policies.html#shipping">Shipping</a><a class="hide-sm" href="policies.html#returns">Returns</a><a href="policies.html#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Goodbye, Pet Hair</h1>
+    <p>A reusable brush that lifts cat and dog hair off sofas, beds and car seats. No sticky sheets to buy again.</p>
+    <a class="btn" href="#shop">Shop the brush – US$16.90</a>
+  </div>
+  <img src="images/1615203197688.jpg" alt="Hand holding the pet hair remover brush">
+</div></section>
+
+<section id="shop"><div class="wrap product">
+  <div class="gallery">
+    <img src="images/1615203197971.jpg" alt="The brush in blue, green, pink and white">
+    <img src="images/1615203197687.jpg" alt="Removing pet hair from a sweater, before and after">
+    <img src="images/1615203197678.jpg" alt="Pink brush">
+  </div>
+  <div>
+    <h2>2-in-1 Reusable Pet Hair Remover Brush</h2>
+    <p class="price">US$16.90</p>
+    <p class="small">Free tracked shipping to the United States and United Kingdom.</p>
+
+    <fieldset>
+      <legend>Color</legend>
+      <div class="swatches">
+        <label><input type="radio" name="color" value="blue" checked><span class="dot" style="background:#9fd8e0"></span>Blue</label>
+        <label><input type="radio" name="color" value="green"><span class="dot" style="background:#bfe3c8"></span>Green</label>
+        <label><input type="radio" name="color" value="pink"><span class="dot" style="background:#f4c9cf"></span>Pink</label>
+        <label><input type="radio" name="color" value="white"><span class="dot" style="background:#ffffff"></span>White</label>
+      </div>
+    </fieldset>
+
+    <a class="btn" id="buy" href="#" data-blue="" data-green="" data-pink="" data-white="">Buy now</a>
+    <p class="small" id="buy-note" hidden>Checkout is opening soon. Email us to order in the meantime.</p>
+
+    <ul class="ticks">
+      <li>Roll back and forth: the fur collects inside the brush</li>
+      <li>Open the chamber, empty it, and use it again</li>
+      <li>Reusable: no sticky sheets, no batteries</li>
+      <li>Works on sofas, beds, carpets, car seats and clothes</li>
+      <li>Light and portable, about 123 g, 18 cm long</li>
+    </ul>
+    <div class="notice"><strong>Delivery:</strong> ships from our supplier's warehouse. Orders are processed in 1–3 business days and arrive in 7–14 business days with tracking. <a href="policies.html#shipping">Shipping details</a></div>
+  </div>
+</div></section>
+
+<section class="features"><div class="wrap">
+  <h2>Why pet owners like it</h2>
+  <div class="grid4">
+    <div><h3>2-in-1 design</h3><p>Two brushing directions for sofas, beds, rugs and clothes.</p></div>
+    <div><h3>No refills</h3><p>Reusable again and again, so you stop buying sticky lint sheets.</p></div>
+    <div><h3>Light and portable</h3><p>Keep one at home and one in the car.</p></div>
+    <div><h3>30-day returns</h3><p>Not happy? Contact us within 30 days of delivery.</p></div>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>Ready for a fur-free sofa?</h2>
+  <a class="btn" href="#shop">Shop the brush</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>
+    <div class="logo">Furfree Home</div>
+    <p>Furfree Home is operated by Centrick Lo, Malaysia.<br>Contact: <a style="display:inline" href="mailto:centrick@cygenixstack.com">centrick@cygenixstack.com</a></p>
+    <p class="small">© 2026 Furfree Home. Prices in US dollars.</p>
+  </div>
+  <div><strong>Shop</strong><a href="#shop">Hair Remover Brush</a></div>
+  <div><strong>Help</strong><a href="policies.html#shipping">Shipping policy</a><a href="policies.html#returns">Refund &amp; returns</a><a href="policies.html#privacy">Privacy policy</a><a href="policies.html#terms">Terms of service</a><a href="policies.html#contact">Contact us</a></div>
+</div></footer>
+
+<script>
+const buy=document.getElementById('buy'),note=document.getElementById('buy-note');
+buy.addEventListener('click',e=>{
+  const c=document.querySelector('input[name=color]:checked').value;
+  const link=buy.dataset[c];
+  if(link){buy.href=link}else{e.preventDefault();note.hidden=false}
+});
+</script>
+</body>
+</html>
