@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /api/
+Disallow: /thanks.html
+Disallow: /server/
+
+Sitemap: https://furfree.cygenixstack.com/sitemap.xml

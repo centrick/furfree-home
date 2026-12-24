@@ -110,3 +110,16 @@ nav{display:flex;align-items:center;white-space:nowrap}
 .chat-save{font-size:.8rem;opacity:.8;margin:0 0 6px;line-height:1.4}
 .chat-save[hidden]{display:none}
 .linkish{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer}
+.guide-list{padding-left:1.2em}
+.guide-list li{margin:.45em 0}
+.guide-list.big{list-style:none;padding:0}
+.guide-list.big li{margin:0 0 18px}
+.article h2{font-size:1.6rem}
+.article h3{font-size:1.15rem;margin:24px 0 4px}
+.article ol li,.article ul li{margin:.35em 0}
+.crumbs{margin:0 0 6px}
+.prodbox{display:flex;gap:16px;align-items:flex-start;margin:26px 0;padding:16px;border:2px solid var(--ink);border-radius:14px;background:var(--white)}
+.prodbox img{width:96px;height:96px;object-fit:cover;border-radius:10px;flex:none}
+.prodbox p{margin:4px 0 10px}
+.prodbox .price-sm{margin-left:8px;font-weight:700}
+.prodbox .btn{font-size:.9rem;padding:8px 16px}
