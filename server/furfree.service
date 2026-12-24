@@ -1,0 +1,21 @@
+# Copy to /etc/systemd/system/furfree.service, then edit the two paths marked EDIT.
+[Unit]
+Description=Furfree Home shop server (site, cart, chat, admin)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# EDIT: the user that owns the furfree-home folder
+User=REPLACE_ME
+# EDIT: full path to the furfree-home folder
+WorkingDirectory=/home/REPLACE_ME/furfree-home
+ExecStart=/usr/bin/python3 -I server/app.py
+EnvironmentFile=/etc/furfree.env
+Restart=always
+RestartSec=3
+StateDirectory=furfree
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

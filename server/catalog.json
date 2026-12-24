@@ -1,0 +1,9 @@
+{
+  "brush":   {"name": "Pet Hair Remover Brush",          "price": 1690, "colors": ["Blue", "Green", "Pink", "White"],         "image": "images/1615203197971.jpg"},
+  "glove":   {"name": "Pet Hair Remover Glove",          "price": 1290, "colors": ["Black"],                                  "image": "images/glove-1.jpg"},
+  "slicker": {"name": "Self-Cleaning Slicker Brush",     "price": 1490, "colors": ["Yellow", "Green", "Purple"],              "image": "images/slicker-1.jpg"},
+  "bath":    {"name": "Silicone Pet Bath Brush",         "price": 1290, "colors": ["Blue", "Pink", "Yellow"],                 "image": "images/bath-1.jpg"},
+  "catcher": {"name": "Pop-Up Pet Grooming Fur Catcher", "price": 1790, "colors": ["Gray"],                                   "image": "images/apron-1.jpg"},
+  "comb":    {"name": "Double-Sided Dematting Comb",     "price": 1590, "colors": ["Blue", "Pink"],                           "image": "images/comb-1.jpg"},
+  "lickmat": {"name": "Silicone Lick Mat with Spatula",  "price": 1590, "colors": ["Blue", "Green", "Orange", "Gray"],        "image": "images/lick-1.jpg"}
+}
