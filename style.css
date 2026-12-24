@@ -33,6 +33,11 @@ legend{font-weight:600;margin-bottom:10px}
 ul.ticks{padding-left:20px}
 .notice{background:var(--white);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:.95rem}
 .features{background:var(--white)}
+.more-intro{background:var(--ink);color:var(--white);padding:48px 0}
+.more-intro h2{margin-bottom:8px}
+.more-intro p{margin:0;max-width:52ch;font-size:1.1rem;opacity:.9}
+.alt{background:var(--white)}
+.alt .notice{background:var(--bg)}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
 .grid4 h3{font-size:1.2rem;margin:0 0 6px}
 .cta{background:var(--orange);text-align:center}
