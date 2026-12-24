@@ -43,7 +43,7 @@ ul.ticks{padding-left:20px}
 .cta{background:var(--orange);text-align:center}
 .cta .btn{background:var(--ink);color:var(--white)}
 footer{background:var(--ink);color:var(--white);padding:44px 0;font-size:.95rem}
-footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
 footer a{text-decoration:none;display:block;margin:4px 0;opacity:.9}
 .policy{max-width:760px}
 .policy h2{margin-top:40px;font-size:1.8rem}
