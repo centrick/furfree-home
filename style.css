@@ -104,3 +104,9 @@ body.no-scroll{overflow:hidden}
 @media (max-width:760px){.chat-bubble{right:12px;bottom:12px;padding:10px 16px}.chat-panel{right:12px;bottom:64px}.cart-btn{margin-left:12px}}
 nav{display:flex;align-items:center;white-space:nowrap}
 @media (max-width:760px){nav a{margin-left:12px}.logo{font-size:1.1rem}.cart-btn{margin-left:12px;padding:5px 12px}}
+.chat-apps{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 14px;font-size:.85rem;background:var(--white);border-bottom:1px solid #24305e22}
+.chat-apps span{opacity:.75}
+.chat-apps a{font-weight:600}
+.chat-save{font-size:.8rem;opacity:.8;margin:0 0 6px;line-height:1.4}
+.chat-save[hidden]{display:none}
+.linkish{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer}

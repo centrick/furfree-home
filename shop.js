@@ -118,6 +118,13 @@
   // ------------------------------------------------------------------ chat
   function initChat() {
     let token = store.get(TOKEN_KEY, '');
+    let resumed = false;
+    const fromLink = /^#chat=([a-f0-9]{32})$/.exec(location.hash);
+    if (fromLink) { // opened from a saved chat link: continue that chat here
+      token = fromLink[1]; resumed = true;
+      store.set(TOKEN_KEY, token); store.set(STARTED_KEY, true); store.set(SEEN_KEY, 0);
+      history.replaceState(null, '', location.pathname + location.search);
+    }
     if (!/^[a-f0-9]{32}$/.test(token)) {
       const b = new Uint8Array(16); crypto.getRandomValues(b);
       token = Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
@@ -136,14 +143,28 @@
     const err = el('p', {class: 'chat-err', role: 'alert'});
     const send = el('button', {class: 'btn', type: 'submit', text: 'Send'});
     const form = el('form', {class: 'chat-form', onsubmit: e => { e.preventDefault(); submit(); }}, who, el('div', {class: 'chat-row'}, text, send), err);
+    const app = (label, href) => el('a', {href, target: '_blank', rel: 'noopener', text: label});
+    const apps = el('div', {class: 'chat-apps'}, el('span', {text: 'Or message us on'}),
+      app('WhatsApp', 'https://wa.me/601172849329?text=' + encodeURIComponent('Hi Furfree Home, ')),
+      app('Messenger', 'https://m.me/61598137013759'),
+      app('Instagram', 'https://ig.me/m/furfreehome.shop'));
+    const copyBtn = el('button', {type: 'button', class: 'linkish', text: 'Copy chat link', onclick: async () => {
+      const link = location.origin + location.pathname + '#chat=' + token;
+      try { await navigator.clipboard.writeText(link); copyBtn.textContent = 'Link copied ✓'; }
+      catch (e) { window.prompt('Copy this link:', link); }
+      setTimeout(() => { copyBtn.textContent = 'Copy chat link'; }, 2000);
+    }});
+    const save = el('p', {class: 'chat-save'}, 'Switching phone or browser? ', copyBtn,
+      el('span', {text: ' and open it there. Keep it private: anyone with the link can read this chat.'}));
+    form.prepend(save);
     const panel = el('div', {class: 'chat-panel', role: 'dialog', 'aria-label': 'Chat with Furfree Home', hidden: ''},
       el('div', {class: 'chat-head'},
         el('div', {}, el('strong', {text: 'Furfree Home'}), el('div', {class: 'small', text: 'We usually reply within 24 hours.'})),
         el('button', {class: 'x', type: 'button', 'aria-label': 'Close chat', text: '×', onclick: () => show(false)})),
-      msgs, form);
+      apps, msgs, form);
     document.body.append(panel, bubble);
     text.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); } });
-    who.hidden = started;
+    who.hidden = started; save.hidden = !started;
 
     function show(on) {
       panel.hidden = !on;
@@ -180,11 +201,11 @@
       try {
         await post('/api/chat/send', {token, text: t, name: nameIn.value, email: emailIn.value, page: location.pathname + location.hash});
         text.value = '';
-        if (!started) { started = true; store.set(STARTED_KEY, true); who.hidden = true; }
+        if (!started) { started = true; store.set(STARTED_KEY, true); who.hidden = true; save.hidden = false; }
         await poll();
       } catch (e) { err.textContent = e.message; }
       send.disabled = false; text.focus();
     }
-    if (started) poll();
+    if (resumed) show(true); else if (started) poll();
   }
 })();
