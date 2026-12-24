@@ -214,6 +214,13 @@ def create_checkout(items):
         ("billing_address_collection", "required"),
         ("phone_number_collection[enabled]", "true"),
         ("metadata[source]", "cart"),
+        # Delivery time shown before payment, so buyers know what to expect (fewer "not received" disputes)
+        ("custom_text[shipping_address][message]",
+         "Ships in 7-10 business days. Delivery takes 7-14 more days with free tracking. "
+         "We email your tracking number as soon as your order ships."),
+        ("custom_text[submit][message]",
+         "Your card statement will show FURFREE HOME. Questions? Use the chat on our site "
+         "or email operations@cygenixstack.com. 30-day returns."),
     ]
     for i, c in enumerate(ALLOWED_COUNTRIES):
         params.append(("shipping_address_collection[allowed_countries][%d]" % i, c))
