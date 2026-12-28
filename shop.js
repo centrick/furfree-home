@@ -22,6 +22,14 @@
     return j;
   }
 
+  // Affiliate links (?ref=CODE): remember the code for 30 days so it applies at checkout
+  const REF_KEY = 'ff_ref';
+  try {
+    const r = new URLSearchParams(location.search).get('ref');
+    if (r && /^[A-Za-z0-9]{3,20}$/.test(r)) store.set(REF_KEY, {code: r.toUpperCase(), t: Date.now()});
+  } catch (e) {}
+  const refCode = () => { const r = store.get(REF_KEY, null); return r && Date.now() - r.t < 30 * 864e5 ? r.code : ''; };
+
   fetch('/api/health', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(h => {
     if (!h || !h.ok) return;
     if (h.checkout) initCart();
@@ -104,7 +112,7 @@
     async function checkout() {
       err.textContent = ''; pay.disabled = true; pay.textContent = 'Opening checkout…';
       try {
-        const r = await post('/api/checkout', {items: cart.map(i => ({id: i.id, color: i.color, qty: i.qty}))});
+        const r = await post('/api/checkout', {items: cart.map(i => ({id: i.id, color: i.color, qty: i.qty})), ref: refCode()});
         location.href = r.url;
       } catch (e) {
         err.textContent = e.message; pay.disabled = false; pay.textContent = 'Checkout';

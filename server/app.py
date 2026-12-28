@@ -190,7 +190,36 @@ class BadRequest(Exception):
     pass
 
 
-def create_checkout(items):
+REF_RE = re.compile(r"^[A-Za-z0-9]{3,20}$")
+_promo_names = {}
+
+
+def find_promo(code):
+    """Active Stripe promotion code id for an affiliate code, or None."""
+    if not code or not REF_RE.match(code):
+        return None
+    try:
+        r = stripe("GET", "/v1/promotion_codes", [("code", code.upper()), ("active", "true"), ("limit", "1")])
+    except StripeError as e:
+        log("promo lookup failed: %s" % e.message)
+        return None
+    data = r.get("data", [])
+    if not data:
+        return None
+    _promo_names[data[0]["id"]] = data[0].get("code", code.upper())
+    return data[0]["id"]
+
+
+def promo_name(pid):
+    if pid not in _promo_names:
+        try:
+            _promo_names[pid] = stripe("GET", "/v1/promotion_codes/%s" % pid).get("code", "")
+        except StripeError:
+            return ""
+    return _promo_names[pid]
+
+
+def create_checkout(items, ref=None):
     if not isinstance(items, list) or not items or len(items) > 30:
         raise BadRequest("Your cart is empty.")
     merged = {}
@@ -222,6 +251,13 @@ def create_checkout(items):
          "Your card statement will show FURFREE HOME. Questions? Use the chat on our site "
          "or email operations@cygenixstack.com. 30-day returns."),
     ]
+    promo = find_promo(ref)
+    if promo:
+        # Affiliate link: apply their code automatically
+        params += [("discounts[0][promotion_code]", promo), ("metadata[ref]", ref.upper())]
+    else:
+        # Lets buyers type an affiliate code on the Stripe page
+        params.append(("allow_promotion_codes", "true"))
     for i, c in enumerate(ALLOWED_COUNTRIES):
         params.append(("shipping_address_collection[allowed_countries][%d]" % i, c))
     for n, ((pid, color), qty) in enumerate(merged.items()):
@@ -289,7 +325,19 @@ def to_order(s):
         "ship_name": ship.get("name") or cd.get("name") or "",
         "ship": addr(ship.get("address") or cd.get("address")),
         "items": line_items(s["id"]),
+        "code": order_code(s),
+        "discount": (s.get("total_details") or {}).get("amount_discount", 0) or 0,
     }
+
+
+def order_code(s):
+    for d in s.get("discounts") or []:
+        pid = d.get("promotion_code")
+        if isinstance(pid, dict):
+            pid = pid.get("id")
+        if pid:
+            return promo_name(pid)
+    return (s.get("metadata") or {}).get("ref", "")
 
 
 def get_orders(force=False):
@@ -313,7 +361,9 @@ def order_text(o):
     items = ", ".join("%s x%d" % (i["name"], i["qty"]) for i in o["items"])
     a = o["ship"]
     where = ", ".join(x for x in (a["city"], a["state"], a["country"]) if x)
-    return "🛒 New order US$%.2f\n%s\n%s (%s)\n%s/admin" % (o["total"] / 100, items, o["ship_name"], where, SITE_URL)
+    code = "\n🏷 Code %s (-US$%.2f)" % (o["code"], o["discount"] / 100) if o.get("code") else ""
+    return "🛒 New order US$%.2f\n%s\n%s (%s)%s\n%s/admin" % (
+        o["total"] / 100, items, o["ship_name"], where, code, SITE_URL)
 
 
 def order_watcher():
@@ -517,7 +567,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.json(429, {"error": "Too many tries. Please wait a minute."})
         if not STRIPE_KEY:
             return self.json(503, {"error": "Checkout is not available right now. Please use the Buy now button."})
-        url = create_checkout(self.body().get("items"))
+        body = self.body()
+        ref = body.get("ref")
+        url = create_checkout(body.get("items"), ref if isinstance(ref, str) else None)
         return self.json(200, {"url": url})
 
     # ---------------- chat (visitor)
