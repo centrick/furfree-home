@@ -102,7 +102,7 @@
       const img = sec.querySelector('.gallery img');
       const found = cart.find(i => i.id === b.dataset.product && i.color === color);
       if (found) found.qty = Math.min(10, found.qty + 1);
-      else cart.push({id: b.dataset.product, color, qty: 1, price, name: sec.querySelector('h2').textContent.trim(), image: img ? img.getAttribute('src') : ''});
+      else cart.push({id: b.dataset.product, color, qty: 1, price, name: sec.querySelector('h1, h2').textContent.trim(), image: img ? img.src : ''});
       render();
       b.textContent = 'Added ✓';
       setTimeout(() => { b.textContent = 'Add to cart'; }, 1400);

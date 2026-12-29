@@ -123,3 +123,8 @@ nav{display:flex;align-items:center;white-space:nowrap}
 .prodbox p{margin:4px 0 10px}
 .prodbox .price-sm{margin-left:8px;font-weight:700}
 .prodbox .btn{font-size:.9rem;padding:8px 16px}
+.crumbs{font-size:.9rem;opacity:.8;padding-top:18px;padding-bottom:0}
+.crumbs a{color:inherit}
+.product-page{padding-top:24px}
+.product h1{font-size:clamp(2rem,4vw,3rem);margin:0 0 24px}
+.details{display:inline-block;margin-top:14px;font-weight:600}
